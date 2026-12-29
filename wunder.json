@@ -1,0 +1,153 @@
+{
+  "name": "gausie/opencollective-graphql",
+  "version": "0.1.0",
+  "description": "Open Collective GraphQL API v2: accounts, collectives, expenses, payout methods, transactions, orders and file uploads",
+  "displayName": "Open Collective",
+  "format": "graphql",
+  "schema": "schema.graphql",
+  "readme": "README.md",
+  "source": {
+    "url": "https://raw.githubusercontent.com/opencollective/opencollective-api/739242b56926bcbf2f2a3492ae8c1e36bea945ba/server/graphql/schemaV2.graphql",
+    "revision": "739242b56926bcbf2f2a3492ae8c1e36bea945ba",
+    "retrievedAt": "2026-12-29T21:00:17Z",
+    "sha256": "35b9213a7c04cf958cd2de3d4447ff2c8b899a29164fc53c4c935423780e61e9"
+  },
+  "auth": {
+    "version": 1,
+    "requirement": "required",
+    "resources": [
+      {
+        "id": "opencollective-api",
+        "transport": "http",
+        "url": "https://api.opencollective.com/graphql/v2",
+        "label": "Open Collective"
+      },
+      {
+        "id": "opencollective-staging",
+        "transport": "http",
+        "url": "https://api-staging.opencollective.com/graphql/v2",
+        "label": "Open Collective staging"
+      }
+    ],
+    "recommendedMode": "personal-token",
+    "modes": [
+      {
+        "id": "personal-token",
+        "type": "token",
+        "label": "Open Collective personal token",
+        "coverage": "GraphQL v2 operations allowed to the token's user within the scopes chosen when the token was created.",
+        "resourceIds": [
+          "opencollective-api",
+          "opencollective-staging"
+        ],
+        "credentialKind": "api_key",
+        "documentationUrl": "https://docs.opencollective.com/help/contributing/development/api",
+        "input": {
+          "id": "token",
+          "label": "Open Collective personal token",
+          "sensitivity": "secret",
+          "guidance": {
+            "title": "Create an Open Collective personal token",
+            "summary": "Create a personal token in your Open Collective settings; it acts as you within the scopes you pick.",
+            "documentationUrl": "https://docs.opencollective.com/help/contributing/development/api",
+            "prerequisites": [
+              "An Open Collective account. To approve expenses, the account must be an admin of the collective."
+            ],
+            "steps": [
+              {
+                "id": "open-developers",
+                "title": "Open For developers",
+                "description": "In Open Collective, open your profile's Settings and choose For developers, then Personal Tokens.",
+                "url": "https://opencollective.com/dashboard",
+                "inputIds": [
+                  "token"
+                ],
+                "resourceIds": [
+                  "opencollective-api",
+                  "opencollective-staging"
+                ]
+              },
+              {
+                "id": "choose-scopes",
+                "title": "Choose scopes",
+                "description": "Create a token with only the scopes you need, for example expenses to file and approve expenses. Tick Allow this token to directly use operations that would normally require 2FA if your account uses 2FA and the token must approve expenses.",
+                "url": "https://docs.opencollective.com/help/contributing/development/api",
+                "inputIds": [
+                  "token"
+                ],
+                "resourceIds": [
+                  "opencollective-api",
+                  "opencollective-staging"
+                ]
+              },
+              {
+                "id": "copy-token",
+                "title": "Copy the token",
+                "description": "Copy the token and paste it here. A staging token is created the same way on staging.opencollective.com.",
+                "url": "https://docs.opencollective.com/help/contributing/development/api",
+                "inputIds": [
+                  "token"
+                ],
+                "resourceIds": [
+                  "opencollective-api",
+                  "opencollective-staging"
+                ]
+              }
+            ],
+            "permissions": [
+              {
+                "name": "Token scopes",
+                "reason": "The token can only do what its scopes and its user's roles allow.",
+                "required": true
+              }
+            ],
+            "notes": [
+              "A personal token carries its creator's identity and roles."
+            ],
+            "lifecycle": {
+              "expiration": "Tokens expire on the date set when they were created, or never if none was set.",
+              "rotation": "Create a new token, replace the stored value, then delete the old token.",
+              "revocationUrl": "https://opencollective.com/dashboard"
+            },
+            "createUrl": "https://opencollective.com/dashboard"
+          }
+        },
+        "delivery": {
+          "in": "header",
+          "name": "Personal-Token",
+          "prefix": ""
+        },
+        "guidance": {
+          "title": "Configure an Open Collective personal token",
+          "summary": "Paste a personal token to use the API as yourself within the token's scopes.",
+          "documentationUrl": "https://docs.opencollective.com/help/contributing/development/api",
+          "prerequisites": [
+            "An Open Collective account."
+          ],
+          "steps": [
+            {
+              "id": "get-token",
+              "title": "Create or locate the token",
+              "description": "Create it under Settings > For developers > Personal Tokens. Wunder sends it as Personal-Token: <token>.",
+              "url": "https://opencollective.com/dashboard",
+              "inputIds": [
+                "token"
+              ],
+              "resourceIds": [
+                "opencollective-api",
+                "opencollective-staging"
+              ]
+            }
+          ],
+          "permissions": [],
+          "notes": [],
+          "lifecycle": {
+            "expiration": "Set when the token is created.",
+            "rotation": "Create a new token and replace the stored value.",
+            "revocationUrl": "https://opencollective.com/dashboard"
+          }
+        }
+      }
+    ]
+  }
+}
