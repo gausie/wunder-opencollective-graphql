@@ -1,0 +1,34 @@
+name: Publish
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - wunder.json
+      - README.md
+      - schema.graphql
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      WUNDER_REGISTRY: https://getwunder.dev
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the Wunder CLI
+        run: |
+          curl -fsSL https://getwunder.dev/install | sh -s -- --no-gateway
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Check
+        run: wunder publish --dry-run
+      - name: Publish
+        run: wunder publish
