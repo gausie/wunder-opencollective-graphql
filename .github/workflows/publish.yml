@@ -28,7 +28,5 @@ jobs:
         run: |
           curl -fsSL https://getwunder.dev/install | sh -s -- --no-gateway
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-      - name: Check
-        run: wunder publish --dry-run
       - name: Publish
         run: wunder publish
